@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy: #08263b;
+  --color-cobalt: #00659c;
+  --color-brand: #0083ca;
+  --color-ice: #f2f8fc;
+  --color-sky: #a8dcf5;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { scroll-behavior: smooth; }
+/* TVs and large monitors: all sizes are in rem, so growing the root size scales
+   the whole layout. No change below about 1700px wide. The vh limit keeps
+   ultrawide screens from getting oversized. */
+html { font-size: max(100%, min(0.9375vw, 1.6667vh)); }
+body { background: #fff; color: var(--color-navy); }
+section[id] { scroll-margin-top: 6rem; }
+/* Keeps side-sliding reveals from causing sideways scroll (clip leaves sticky working). */
+main { overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+
+@utility wrap {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility display {
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+@utility panel {
+  border: 1px solid rgb(12 26 58 / 0.08);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 18px 50px -30px rgb(0 131 202 / 0.35);
+}
+
+/* Home page backdrop: pale blue with soft wave shapes, drawn in CSS. */
+@utility mist {
+  background:
+    radial-gradient(55% 34% at 0% 0%, rgb(0 131 202 / 0.09) 69%, transparent 70%),
+    radial-gradient(48% 30% at 0% 100%, rgb(0 131 202 / 0.07) 69%, transparent 70%),
+    radial-gradient(42% 52% at 104% 82%, rgb(0 131 202 / 0.08) 69%, transparent 70%),
+    linear-gradient(180deg, #eef6ff 0%, #f8fbff 100%);
+}
+
+@utility dotgrid {
+  background-image: radial-gradient(rgb(0 131 202 / 0.28) 1.5px, transparent 2px);
+  background-size: 1.1rem 1.1rem;
+}
+
+@utility btn-blue {
+  color: #fff;
+  background-image: linear-gradient(135deg, #0787d6, #0064c2);
+  box-shadow: 0 12px 24px -12px rgb(0 110 200 / 0.8);
+  &:hover { filter: brightness(1.1); }
+}
+
+/* Daylight sky behind page openings, drawn in CSS. */
+@utility sky {
+  background:
+    radial-gradient(38% 22% at 12% 38%, rgb(255 255 255 / 0.95), transparent 70%),
+    radial-gradient(30% 18% at 86% 26%, rgb(255 255 255 / 0.9), transparent 70%),
+    radial-gradient(45% 24% at 70% 70%, rgb(255 255 255 / 0.85), transparent 70%),
+    radial-gradient(50% 26% at 22% 82%, rgb(255 255 255 / 0.9), transparent 70%),
+    linear-gradient(180deg, #a3d8f3 0%, #cdeaf9 55%, #eff8fd 100%);
+}
+
+.float { animation: float 6s ease-in-out infinite; }
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+.ticker { animation: ticker 50s linear infinite; }
+.ticker-box:hover .ticker, .ticker-box:focus-within .ticker { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* Scroll reveals, driven by components/Motion.tsx */
+.is-hidden { opacity: 0; translate: 0 2rem; }
+.is-hidden[data-reveal="left"] { translate: -2.5rem 0; }
+.is-hidden[data-reveal="right"] { translate: 2.5rem 0; }
+.is-hidden[data-reveal="zoom"] { translate: 0; scale: 0.94; }
+.is-shown {
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+}
+
+/* Header menus open instead of popping. */
+.drop { animation: drop 0.22s ease-out both; }
+@keyframes drop { from { opacity: 0; translate: 0 -0.5rem; } }
+
+/* Button arrows nudge on hover; clickable panels lift. */
+.btn svg { transition: translate 0.2s; }
+.btn:hover svg { translate: 2px -2px; }
+a.panel { transition: translate 0.25s, box-shadow 0.25s, background-color 0.25s, color 0.25s; }
+a.panel:hover { translate: 0 -6px; }
+
+/* Category details slide up on phones and in from the right on wider screens. */
+html:has(dialog[open]) { overflow: hidden; }
+.sheet[open] { animation: sheet-up 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes sheet-up { from { translate: 0 100%; } }
+@media (min-width: 40rem) {
+  .sheet[open] { animation-name: sheet-side; }
+}
+@keyframes sheet-side { from { translate: 100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
