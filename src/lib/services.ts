@@ -88,7 +88,7 @@ export const groups: Group[] = [
           "Through our associated consumer product testing laboratories we test for compliance with the standards below, among others.",
         ],
         listTitle: "Compliance testing",
-        list: ["RoHS", "REACH", "ASTM", "California Prop 65", "EN 71"],
+        list: ["RoHS", "REACH", "ASTM", "Safety as per IEC Standard", "EN 71"],
         image: img("testing.jpg", "Engineer testing electronics with an oscilloscope"),
       },
       {
