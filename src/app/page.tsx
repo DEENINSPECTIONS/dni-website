@@ -28,7 +28,7 @@ export default function Home() {
 
       <section className="wrap grid items-center gap-14 pt-6 pb-20 lg:grid-cols-2 lg:pt-8 lg:pb-28">
         <div data-reveal="left" className="relative pb-24 sm:pb-32">
-          <Image src="/images/stock/during-production.jpg" alt="Workers assembling parts on a factory line" width={600} height={376} sizes="(min-width: 1707px) 25vw, (min-width: 1024px) 420px, 75vw" className="h-auto w-3/4 rounded-3xl" />
+          <Image src="/images/stock/during-production.jpg" alt="Racks of assembled heat guns on a factory floor" width={600} height={376} sizes="(min-width: 1707px) 25vw, (min-width: 1024px) 420px, 75vw" className="h-auto w-3/4 rounded-3xl" />
           <Image src="/images/stock/container-loading.jpg" alt="Forklift operator loading goods at a warehouse dock" width={600} height={376} sizes="(min-width: 1707px) 25vw, (min-width: 1024px) 420px, 75vw" className="absolute right-0 bottom-0 h-auto w-3/4 rounded-3xl border-[6px] border-white shadow-xl shadow-brand/15" />
         </div>
         <div data-reveal="right">

@@ -2,7 +2,6 @@ Photos from Pexels, free to use under https://www.pexels.com/license/
 hero-home.jpg  https://www.pexels.com/photo/4484078/
 hero-about.jpg  https://www.pexels.com/photo/28438249/
 pre-production.jpg  https://www.pexels.com/photo/5554948/
-during-production.jpg  https://www.pexels.com/photo/39351264/
 pre-shipment.jpg  https://www.pexels.com/photo/4481258/
 container-loading.jpg  https://www.pexels.com/photo/1267338/
 testing.jpg  https://www.pexels.com/photo/132700/

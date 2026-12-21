@@ -54,7 +54,7 @@ export const groups: Group[] = [
           "A during production inspection, also known as DUPRO, is carried out while production is underway. It suits products in continuous production, orders with strict on-time shipment requirements, and follow-ups when issues were found during pre-production inspection.",
           "At each stage of production our inspectors produce a full, detailed report with supporting pictures. Errors are detected before production is completed, and quality engineers verify that manufacturing processes are reliable and consistent.",
         ],
-        image: img("during-production.jpg", "Workers assembling parts on a factory line"),
+        image: img("during-production.jpg", "Racks of assembled heat guns on a factory floor"),
       },
       {
         slug: "pre-shipment-inspection",
