@@ -5,13 +5,14 @@ import { CtaBand } from "@/components/CtaBand";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Hero } from "@/components/Hero";
 import { Icon, type IconName } from "@/components/Icon";
+import { pageMeta } from "@/lib/seo";
 import { countries, flagCodes } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About us",
-  description: "Over a decade of inspection and factory audit experience across Asia and the MENA region. Meet Deen Inspections Pvt. Ltd. of Thrissur, Kerala.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMeta(
+  "About us",
+  "Over a decade of inspection and factory audit experience across Asia and the MENA region. Meet Deen Inspections Pvt. Ltd. of Thrissur, Kerala.",
+  "/about",
+);
 
 const disciplines: { icon: IconName; name: string }[] = [
   { icon: "gear", name: "Electrical" },

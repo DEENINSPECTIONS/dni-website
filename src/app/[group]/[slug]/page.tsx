@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { DetailLayout } from "@/components/DetailLayout";
 import { Icon, type IconName } from "@/components/Icon";
+import { pageMeta, serviceLd } from "@/lib/seo";
 import { details } from "@/lib/details";
 import { getGroup, groups } from "@/lib/services";
 
@@ -41,11 +42,12 @@ export async function generateMetadata({ params }: PageProps<"/[group]/[slug]">)
   const found = await find(params);
   if (!found) return {};
   const { g, s } = found;
-  return {
-    title: s.name,
-    description: `${s.summary} ${g.title} by Deen Inspections Pvt. Ltd., Thrissur, Kerala.`,
-    alternates: { canonical: `/${g.slug}/${s.slug}` },
-  };
+  return pageMeta(
+    s.name,
+    `${s.summary} ${g.title} by Deen Inspections Pvt. Ltd., Thrissur, Kerala.`,
+    `/${g.slug}/${s.slug}`,
+    (s.image ?? g.image).src,
+  );
 }
 
 export default async function ServicePage({ params }: PageProps<"/[group]/[slug]">) {
@@ -59,6 +61,7 @@ export default async function ServicePage({ params }: PageProps<"/[group]/[slug]
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd(s.name, s.summary, `/${g.slug}/${s.slug}`)) }} />
       <DetailLayout
         parent={{ href: `/${g.slug}`, label: g.name }}
         heading={g.title}

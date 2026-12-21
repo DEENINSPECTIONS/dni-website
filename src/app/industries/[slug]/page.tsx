@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { DetailLayout } from "@/components/DetailLayout";
+import { pageMeta, serviceLd } from "@/lib/seo";
 import { Icon, type IconName } from "@/components/Icon";
 import { industries } from "@/lib/industries";
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   const { slug } = await params;
   const i = industries.find((x) => x.slug === slug);
   if (!i) return {};
-  return { title: i.name, description: i.summary, alternates: { canonical: `/industries/${i.slug}` } };
+  return pageMeta(i.name, i.summary, `/industries/${i.slug}`, `/images/industries/${i.slug}.jpg`);
 }
 
 export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {
@@ -33,6 +34,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceLd(`${i.name} inspection and audit`, i.summary, `/industries/${i.slug}`)) }} />
       <DetailLayout
         parent={{ href: "/industries", label: "Industries" }}
         heading="Industries we serve"

@@ -3,13 +3,14 @@ import { Suspense } from "react";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Eyebrow } from "@/components/Eyebrow";
 import { Icon, type IconName } from "@/components/Icon";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact us",
-  description: `Contact Deen Inspections Pvt. Ltd. in Thrissur, Kerala. Call or WhatsApp ${site.phone} or email ${site.email}.`,
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMeta(
+  "Contact us",
+  `Contact Deen Inspections Pvt. Ltd. in Thrissur, Kerala. Call or WhatsApp ${site.phone} or email ${site.email}.`,
+  "/contact",
+);
 
 const channels: { icon: IconName; label: string; value: string; href: string; external?: boolean }[] = [
   { icon: "phone", label: "Call us", value: site.phone, href: site.tel },

@@ -14,7 +14,7 @@ import { ViewMore } from "@/components/ViewMore";
 import { WhyChoose } from "@/components/WhyChoose";
 import { getGroup } from "@/lib/services";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
 const inspection = getGroup("inspection")!;
 const audit = getGroup("audit")!;
